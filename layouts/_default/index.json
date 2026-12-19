@@ -1,0 +1,7 @@
+{{- $index := slice }}
+{{- range where site.RegularPages "Section" "articles" }}
+{{- if not .Params.searchHidden }}
+{{- $index = $index | append (dict "title" .Title "content" .Plain "permalink" .RelPermalink "summary" (.Summary | plainify | htmlUnescape) "date" (.Date | time.Format ":date_medium")) }}
+{{- end }}
+{{- end }}
+{{- $index | jsonify }}

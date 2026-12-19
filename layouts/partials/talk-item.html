@@ -1,0 +1,16 @@
+<li class="talk">
+  {{- with .Params.image }}
+  <img class="talk-thumb" src="{{ . | relURL }}" alt="" loading="lazy">
+  {{- end }}
+  <div class="talk-body">
+    <span class="talk-title">{{ .Title }}</span>
+    <span class="talk-event">{{ .Description | markdownify }} · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time></span>
+    <span class="talk-links">
+      {{- $links := slice }}
+      {{- with .Params.slides_url }}{{ $links = $links | append (printf `<a href="%s" rel="noopener">%s</a>` . (i18n "slides")) }}{{ end }}
+      {{- with .Params.recording_url }}{{ $links = $links | append (printf `<a href="%s" rel="noopener">%s</a>` . (i18n "recording")) }}{{ end }}
+      {{- with .Params.blog_url }}{{ with site.GetPage . }}{{ $links = $links | append (printf `<a href="%s">%s</a>` .RelPermalink (i18n "blog_article")) }}{{ end }}{{ end }}
+      {{ delimit $links " · " | safeHTML }}
+    </span>
+  </div>
+</li>

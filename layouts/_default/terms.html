@@ -1,0 +1,11 @@
+{{- define "main" }}
+<header class="page-header">
+  {{- partial "breadcrumbs.html" . }}
+  <h1 class="page-title">{{ .Title }}</h1>
+</header>
+<ul class="tag-cloud">
+  {{- range .Data.Terms.Alphabetical }}
+  <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a><sup>{{ .Count }}</sup></li>
+  {{- end }}
+</ul>
+{{- end }}

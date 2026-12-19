@@ -1,0 +1,25 @@
+{{- /* OpenGraph and Twitter tags; uses cover.image (Hugo's built-ins only read .Params.images). */}}
+{{- $title := cond .IsHome site.Title .Title }}
+{{- $desc := .Description | default (cond .IsPage (.Summary | plainify | htmlUnescape | truncate 200) site.Params.subtitle) }}
+{{- $img := "" }}
+{{- with .Params.cover.image }}{{ $img = . | absURL }}{{ else }}{{ with .Params.image }}{{ $img = . | absURL }}{{ end }}{{ end }}
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:locale" content="{{ replace site.Language.Locale "-" "_" }}">
+<meta property="og:type" content="{{ cond .IsPage "article" "website" }}">
+{{- if .IsPage }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}">
+{{- range .Params.tags }}
+<meta property="article:tag" content="{{ . }}">
+{{- end }}
+{{- end }}
+<meta name="twitter:card" content="{{ cond (ne $img "") "summary_large_image" "summary" }}">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $desc }}">
+{{- with $img }}
+<meta property="og:image" content="{{ . }}">
+<meta name="twitter:image" content="{{ . }}">
+{{- end }}

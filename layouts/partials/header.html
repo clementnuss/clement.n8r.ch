@@ -1,0 +1,28 @@
+<header class="site-header container">
+  {{- $label := site.Params.label.text | default site.Title }}
+  <a class="site-name" href="{{ site.Home.RelPermalink }}">
+    {{- with split $label "n8r" }}{{ if eq (len .) 2 -}}
+    {{ index . 0 }}<img class="site-logo" src="{{ "logo.svg" | relURL }}" alt="n8r" width="63" height="24">{{ index . 1 }}
+    {{- else }}{{ $label }}{{ end }}{{ end -}}
+  </a>
+  <nav class="site-nav">
+    {{- $current := . }}
+    {{- range site.Menus.main }}
+    {{- $active := or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }}
+    {{- if not $active }}{{ with .Page }}{{ $active = or (eq . $current) ($current.IsDescendant .) }}{{ end }}{{ end }}
+    <a href="{{ .URL | relLangURL }}"{{ if $active }} class="active" aria-current="page"{{ end }}>{{ .Name }}</a>
+    {{- end }}
+  </nav>
+  {{- /* Each language links to this page's translation, else to that language's home. */}}
+  <nav class="lang-switch" aria-label="Language">
+    {{- range $home := site.Home.AllTranslations }}
+    {{- if eq .Lang $.Lang }}
+    <span class="current" aria-current="true">{{ .Lang }}</span>
+    {{- else }}
+    {{- $target := $home }}
+    {{- range $.Translations }}{{ if eq .Lang $home.Lang }}{{ $target = . }}{{ end }}{{ end }}
+    <a href="{{ $target.RelPermalink }}" hreflang="{{ .Lang }}" lang="{{ .Lang }}">{{ .Lang }}</a>
+    {{- end }}
+    {{- end }}
+  </nav>
+</header>

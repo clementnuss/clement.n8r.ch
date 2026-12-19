@@ -1,0 +1,13 @@
+{{- define "main" }}
+<header class="page-header">
+  {{- partial "breadcrumbs.html" . }}
+  <h1 class="page-title">{{ .Title }}
+    {{- with .OutputFormats.Get "rss" }} <a class="rss" href="{{ .RelPermalink }}" title="RSS">rss</a>{{ end }}
+  </h1>
+  {{- with .Description }}<p class="page-description">{{ . | markdownify }}</p>{{ end }}
+</header>
+{{- with .Content }}
+<div class="prose">{{ . }}</div>
+{{- end }}
+{{- partial "post-list.html" .Pages }}
+{{- end }}

@@ -1,0 +1,43 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{- if eq hugo.Environment "production" | and (ne .Params.robotsNoIndex true) }}
+<meta name="robots" content="index, follow">
+{{- else }}
+<meta name="robots" content="noindex, nofollow">
+{{- end }}
+<title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
+{{- $desc := .Description }}
+{{- if and (not $desc) .IsPage }}{{ $desc = .Summary | plainify | htmlUnescape | truncate 160 }}{{ end }}
+{{- if not $desc }}{{ $desc = site.Params.subtitle }}{{ end }}
+<meta name="description" content="{{ $desc }}">
+{{- with .Params.tags }}
+<meta name="keywords" content="{{ delimit . ", " }}">
+{{- end }}
+<meta name="author" content="{{ site.Params.author }}">
+<link rel="canonical" href="{{ .Params.canonicalURL | default .Permalink }}">
+
+{{- $css := slice (resources.Get "css/main.css") (resources.Get "css/chroma.css") | resources.Concat "css/site.css" | minify }}
+{{- if not site.Params.assets.disableFingerprinting }}{{ $css = $css | fingerprint }}{{ end }}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}">
+
+{{- with site.Params.assets }}
+<link rel="preload" href="{{ "fonts/lmroman8-regular.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="{{ .favicon | relURL }}" sizes="32x32"><!-- keeps Chrome from preferring the .ico over the SVG -->
+<link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ .favicon16x16 | relURL }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ .favicon32x32 | relURL }}">
+<link rel="apple-touch-icon" href="{{ .apple_touch_icon | relURL }}">
+<link rel="mask-icon" href="{{ .safari_pinned_tab | relURL }}">
+{{- end }}
+<meta name="theme-color" content="#f8f8f8">
+
+{{- range .AlternativeOutputFormats }}
+<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink | safeURL }}">
+{{- end }}
+{{- range .AllTranslations }}
+<link rel="alternate" hreflang="{{ .Lang }}" href="{{ .Permalink }}">
+{{- end }}
+
+{{- partial "social.html" . }}
+{{- partial "schema.html" . }}
+{{- partial "extend_head.html" . }}

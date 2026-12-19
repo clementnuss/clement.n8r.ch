@@ -1,0 +1,20 @@
+{{- $thumbs := site.Params.listthumbnails }}
+<li class="post-item{{ if $thumbs }} with-thumb{{ end }}">
+  {{- if $thumbs }}
+  {{- with .Params.cover.image }}
+  <a class="post-thumb" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ . | relURL }}" alt="" loading="lazy">
+  </a>
+  {{- else }}
+  <span class="post-thumb"></span>
+  {{- end }}
+  {{- end }}
+  <div>
+    <a class="post-item-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+    <time class="post-item-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time>
+    {{- $desc := .Description | default (.Summary | plainify | htmlUnescape) }}
+    {{- with $desc }}
+    <p class="post-item-desc">{{ . | truncate 180 }}</p>
+    {{- end }}
+  </div>
+</li>

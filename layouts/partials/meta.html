@@ -1,0 +1,9 @@
+{{- $parts := slice }}
+{{- if not .Date.IsZero }}
+{{- $parts = $parts | append (printf `<time datetime="%s">%s</time>` (.Date.Format "2006-01-02") (.Date | time.Format site.Params.DateFormat)) }}
+{{- end }}
+{{- if .IsPage }}
+{{- $parts = $parts | append (i18n "read_time" .ReadingTime) }}
+{{- $parts = $parts | append (i18n "words" .WordCount) }}
+{{- end }}
+{{- delimit $parts " · " | safeHTML -}}

@@ -1,0 +1,7 @@
+{{- range $s := site.Params.socialIcons }}
+{{- with $s.domain }}
+<a href="{{ $s.url }}" data-domain="{{ . | base64Encode }}" rel="me noopener">{{ $s.name }}</a>
+{{- else }}
+<a href="{{ $s.url }}" rel="me noopener">{{ $s.name }}</a>
+{{- end }}
+{{- end }}

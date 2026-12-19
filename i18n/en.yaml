@@ -1,0 +1,42 @@
+- id: home
+  translation: "Home"
+- id: toc
+  translation: "Contents"
+- id: read_time
+  translation: "{{ .Count }} min"
+- id: words
+  translation:
+    one: "1 word"
+    other: "{{ .Count }} words"
+- id: prev_post
+  translation: "Older"
+- id: next_post
+  translation: "Newer"
+- id: prev_page
+  translation: "Previous"
+- id: next_page
+  translation: "Next"
+- id: code_copy
+  translation: "copy"
+- id: code_copied
+  translation: "copied!"
+- id: latest_articles
+  translation: "Latest articles"
+- id: latest_talks
+  translation: "Recent talks"
+- id: all_articles
+  translation: "All articles"
+- id: all_talks
+  translation: "All talks"
+- id: slides
+  translation: "Slides"
+- id: recording
+  translation: "Recording"
+- id: blog_article
+  translation: "Article"
+- id: search_placeholder
+  translation: "Search articles…"
+- id: not_found
+  translation: "Page not found."
+- id: read_in
+  translation: "Also in"

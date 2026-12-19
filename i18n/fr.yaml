@@ -1,0 +1,42 @@
+- id: home
+  translation: "Accueil"
+- id: toc
+  translation: "Sommaire"
+- id: read_time
+  translation: "{{ .Count }} min"
+- id: words
+  translation:
+    one: "1 mot"
+    other: "{{ .Count }} mots"
+- id: prev_post
+  translation: "Plus ancien"
+- id: next_post
+  translation: "Plus récent"
+- id: prev_page
+  translation: "Précédent"
+- id: next_page
+  translation: "Suivant"
+- id: code_copy
+  translation: "copier"
+- id: code_copied
+  translation: "copié !"
+- id: latest_articles
+  translation: "Derniers articles"
+- id: latest_talks
+  translation: "Conférences récentes"
+- id: all_articles
+  translation: "Tous les articles"
+- id: all_talks
+  translation: "Toutes les conférences"
+- id: slides
+  translation: "Slides"
+- id: recording
+  translation: "Vidéo"
+- id: blog_article
+  translation: "Article"
+- id: search_placeholder
+  translation: "Rechercher…"
+- id: not_found
+  translation: "Page introuvable."
+- id: read_in
+  translation: "Aussi en"

@@ -1,0 +1,44 @@
+{{- define "main" }}
+<article class="post">
+  <header class="page-header">
+    {{- partial "breadcrumbs.html" . }}
+    <h1 class="page-title">{{ .Title }}</h1>
+    <p class="post-meta">
+      {{- partial "meta.html" . }}
+      {{- range .Translations }} · <a href="{{ .RelPermalink }}" hreflang="{{ .Lang }}">{{ i18n "read_in" }} {{ .Language.Label | emojify }}</a>{{ end }}
+    </p>
+  </header>
+
+  <div class="post-layout">
+    {{- if and (.Param "showtoc") (gt (len .Fragments.Headings) 0) }}
+    <aside class="toc">
+      <details>
+        <summary class="toc-title">{{ i18n "toc" }}</summary>
+        {{ .TableOfContents }}
+      </details>
+    </aside>
+    <script>
+      // Sidebar ToC starts open on wide screens, collapsed above the text otherwise.
+      if (matchMedia("(min-width: 1200px)").matches) document.querySelector(".toc details").open = true;
+    </script>
+    {{- end }}
+    <div class="prose">
+      {{ .Content }}
+    </div>
+  </div>
+
+  <footer class="post-footer">
+    {{- with .GetTerms "tags" }}
+    <p class="post-tags">
+      {{- range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a> {{ end }}
+    </p>
+    {{- end }}
+    {{- if .Param "ShowPostNavLinks" }}
+    <nav class="post-nav">
+      {{- with .PrevInSection }}<a class="older" href="{{ .RelPermalink }}"><span>← {{ i18n "prev_post" }}</span>{{ .Title }}</a>{{ else }}<span></span>{{ end }}
+      {{- with .NextInSection }}<a class="newer" href="{{ .RelPermalink }}"><span>{{ i18n "next_post" }} →</span>{{ .Title }}</a>{{ end }}
+    </nav>
+    {{- end }}
+  </footer>
+</article>
+{{- end }}

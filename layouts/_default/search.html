@@ -1,0 +1,13 @@
+{{- define "main" }}
+<header class="page-header">
+  <h1 class="page-title">{{ .Title }}</h1>
+</header>
+{{- $index := site.Home.OutputFormats.Get "json" }}
+<div class="search" data-index="{{ $index.RelPermalink }}" data-options="{{ site.Params.fuseOpts | jsonify }}">
+  <input id="search-input" type="search" autofocus autocomplete="off" maxlength="64"
+    placeholder="{{ i18n "search_placeholder" }}" aria-label="{{ .Title }}">
+  <ul id="search-results" class="post-list"></ul>
+</div>
+{{- $js := slice (resources.Get "js/fuse.basic.min.js") (resources.Get "js/search.js" | minify) | resources.Concat "js/search.js" }}
+<script defer src="{{ $js.RelPermalink }}"></script>
+{{- end }}

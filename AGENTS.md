@@ -1,6 +1,8 @@
 # clement.n8r.ch — Personal Blog
 
-Hugo static site using the [PaperMod](https://github.com/adityatelange/hugo-PaperMod) theme.
+Hugo static site with its own templates (no theme): `layouts/` and one
+stylesheet, `assets/css/main.css` (plus `chroma.css`, generated with
+`hugo gen chromastyles --style=xcode`). UI strings live in `i18n/`.
 
 ## Languages
 

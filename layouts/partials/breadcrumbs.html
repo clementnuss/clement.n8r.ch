@@ -1,0 +1,5 @@
+<nav class="breadcrumbs">
+  {{- range .Ancestors.Reverse }}
+  <a href="{{ .RelPermalink }}">{{ if .IsHome }}{{ i18n "home" }}{{ else }}{{ .LinkTitle }}{{ end }}</a> /
+  {{- end }}
+</nav>
